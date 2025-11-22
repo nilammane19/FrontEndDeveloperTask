@@ -1,0 +1,22 @@
+.login-page {
+   background: url('../../../assets/bg.jpg') no-repeat center center/cover; 
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.login-card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 15px auto;
+  width: 100px;
+}

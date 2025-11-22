@@ -1,0 +1,119 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+
+  <app-header></app-header>
+
+  <!-- User Info Card -->
+  <div class="user-card">
+    <img src="../../../assets/logo.jpg" alt="user" class="user-img" />
+
+    <div>
+      <h3>
+        {{ profileForm.value.firstName }} {{ profileForm.value.lastName }}
+      </h3>
+      <p>
+        +{{ profileForm.value.phoneCode }} {{ profileForm.value.phoneNumber }}
+      </p>
+      <p>{{ profileForm.value.email }}</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+      <ul>
+        <li><i class="fas fa-user-edit"></i> Edit Profile</li>
+        <li><i class="fas fa-question-circle"></i> FAQs</li>
+        <li><i class="fas fa-envelope"></i> Contact Us</li>
+        <li><i class="fas fa-trash-alt"></i> Delete Account</li>
+        
+        <li>
+          <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i>Logout</a>
+
+        </li>
+         
+      </ul>
+    </div>
+
+    <!-- Profile Form -->
+    <div class="profile-form">
+      <div class="form-row">
+        <img src="../../../assets/logo.jpg" alt="user" class="user-img" />
+        <h3>PERSONAL INFORMATION</h3>
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div>
+            <label>First Name</label>
+            <input type="text" formControlName="firstName" />
+            <small
+              *ngIf="f['firstName'].invalid && f['firstName'].touched"
+              class="error"
+              >Required</small
+            >
+          </div>
+
+          <div>
+            <label>Last Name</label>
+            <input type="text" formControlName="lastName" />
+            <small
+              *ngIf="f['lastName'].invalid && f['lastName'].touched"
+              class="error"
+              >Required</small
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Email Address</label>
+            <input type="email" formControlName="email" />
+            <small
+              *ngIf="f['email'].invalid && f['email'].touched"
+              class="error"
+              >Enter valid email</small
+            >
+          </div>
+
+          <div>
+            <label>Phone Number</label>
+            <div class="phone-input">
+              <input
+                type="text"
+                formControlName="phoneCode"
+                class="country-code"
+              />
+              <input type="text" formControlName="phoneNumber" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Old Password</label>
+            <input type="password" formControlName="oldPassword" />
+          </div>
+          <div>
+            <label>New Password</label>
+            <input type="password" formControlName="newPassword" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Confirm New Password</label>
+            <input type="password" formControlName="confirmPassword" />
+          </div>
+        </div>
+
+        <button type="submit" class="save-btn" [disabled]="profileForm.invalid">
+          Save
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer section-->
+<app-footer></app-footer>
+</div>
